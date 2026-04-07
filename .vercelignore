@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+
+# Local automation and verification artifacts
+.agent/
+.agent_source/
+.codex-*/
+.playwright-cli/
+output/
+/*.png
+
+# Logs and local-only files
+*.log
+*.local

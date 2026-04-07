@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Pixelify+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-primary: #ff5722; /* Laranja da New Gears */
+  --color-background-dark: #0a0a0a;
+  --color-text-body: #a3a3a3;
+}
+
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :root {
+    --color-1: 194 100% 69%;
+    --color-2: 226 100% 74%;
+    --color-3: 270 78% 70%;
+    --color-4: 287 72% 72%;
+    --color-5: 210 28% 92%;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0a] text-white;
+  }
+}
+
+@keyframes rainbow-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer-slide {
+  from {
+    transform: translateX(-18%);
+  }
+
+  to {
+    transform: translateX(18%);
+  }
+}
+
+@keyframes spin-around {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes partners-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: rotate(45deg) translateY(0);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: rotate(45deg) translateY(3px);
+  }
+}
+
+@layer utilities {
+  .animate-rainbow {
+    animation: rainbow-shift 6s linear infinite;
+  }
+
+  .animate-shimmer-slide {
+    animation: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  }
+
+  .animate-spin-around {
+    animation: spin-around calc(var(--speed) * 1.45) linear infinite;
+  }
+
+  .gradient-button {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, rgba(15, 18, 26, 0.94), rgba(8, 10, 16, 0.98));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 18px 42px rgba(0, 0, 0, 0.24);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      background 180ms ease;
+  }
+
+  .gradient-button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 24px 54px rgba(0, 0, 0, 0.3);
+  }
+
+  .gradient-button::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at top left, rgba(112, 212, 255, 0.08), transparent 34%),
+      radial-gradient(circle at bottom right, rgba(175, 138, 255, 0.08), transparent 30%),
+      linear-gradient(180deg, rgba(12, 15, 22, 0.92), rgba(8, 10, 16, 0.98));
+    z-index: 0;
+  }
+
+  .gradient-button::before {
+    content: '';
+    position: absolute;
+    inset-inline: 24px;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    z-index: 1;
+  }
+
+  .gradient-button > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .gradient-button-variant {
+    background: linear-gradient(180deg, rgba(18, 21, 30, 0.86), rgba(10, 12, 18, 0.94));
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .gradient-button-variant::after {
+    background:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.04), transparent 32%),
+      linear-gradient(180deg, rgba(13, 16, 24, 0.88), rgba(8, 10, 16, 0.96));
+  }
+}
+
+@theme inline {
+  @keyframes moveBackground {
+    from {
+      background-position: 0% 0%;
+    }
+    to {
+      background-position: 0% -1000%;
+    }
+  }
+}

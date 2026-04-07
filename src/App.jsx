@@ -15,7 +15,11 @@ function getCurrentPath() {
 function App() {
   const currentPath = getCurrentPath()
   const Page =
-    currentPath === '/robot' ? Robot : currentPath === '/photos' ? Photos : Home
+    currentPath === '/robot'
+      ? Robot
+      : currentPath === '/photos' || currentPath === '/gallery'
+        ? Photos
+        : Home
 
   return (
     <div className="min-h-screen overflow-x-clip bg-neutral-950 font-sans text-white antialiased selection:bg-orange-500/30">

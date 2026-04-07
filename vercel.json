@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/robot",
+      "destination": "/"
+    },
+    {
+      "source": "/photos",
+      "destination": "/"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/"
+    }
+  ]
+}

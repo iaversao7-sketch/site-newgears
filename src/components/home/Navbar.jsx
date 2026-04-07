@@ -19,6 +19,7 @@ function getNavLinkClass(isActive) {
 
 export default function Navbar() {
   const currentPath = getCurrentPath()
+  const isGalleryPath = currentPath === '/gallery' || currentPath === '/photos'
   const [showTranslateNote, setShowTranslateNote] = useState(false)
 
   return (
@@ -32,7 +33,7 @@ export default function Navbar() {
 
         {/* Links */}
         <div className="hidden md:flex items-center gap-8 text-[15px]">
-          <a href="/photos" className={getNavLinkClass(currentPath === '/photos')}>Gallery</a>
+          <a href="/gallery" className={getNavLinkClass(isGalleryPath)}>Gallery</a>
           <a href="/robot" className={getNavLinkClass(currentPath === '/robot')}>Robot</a>
           <a href="/#sponsors" className={getNavLinkClass(false)}>Sponsors</a>
         </div>

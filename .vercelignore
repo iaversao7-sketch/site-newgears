@@ -9,7 +9,13 @@ dist-ssr
 .codex-*/
 .playwright-cli/
 output/
-/*.png
+
+# Root-level visual QA screenshots
+brand-build-*.png
+final-check.png
+home-finale-*.png
+robot-*.png
+sponsors-*.png
 
 # Logs and local-only files
 *.log
